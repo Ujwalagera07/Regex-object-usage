@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html><body>
+<h3>RegExp Object Demo</h3>
+<button onclick="showRegex()">Show RegExp</button>
+<pre id="out"></pre>
+
+<script>
+let email = "user@example.com";
+let phone = "123-456-7890";
+
+function showRegex() {
+    let emailPat = /\w+@\w+\.\w+/;
+    let phonePat = /\d{3}-\d{3}-\d{4}/;
+    
+    let res = '';
+    
+    // Properties
+    res += 'Email pattern source: ' + emailPat.source + '\n';
+    res += 'Global flag: ' + emailPat.global + '\n';
+    res += 'Ignore case: ' + emailPat.ignoreCase + '\n';
+    
+    // Methods
+    res += '\nMethods:\n';
+    res += 'Email test: ' + emailPat.test(email) + '\n';
+    res += 'Phone test: ' + phonePat.test(phone) + '\n';
+    
+    let match = emailPat.exec(email);
+    res += 'Email match: ' + (match ? match[0] : 'none') + '\n';
+    
+    document.getElementById('out').textContent = res;
+}
+</script>
+</body></html>
